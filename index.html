@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Güller</title>
+
+<style>
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #000;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--dark-color);
+}
+
+/* SAHNE */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 1000px;
+}
+
+/* === GECE ARKA PLAN (UYARLANDI) === */
+.night {
+  position: absolute;
+  inset: 0;
+  filter: blur(0.1vmin);
+  background-image:
+    radial-gradient(
+      ellipse at top,
+      transparent 0%,
+      var(--dark-color)
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      var(--dark-color),
+      rgba(145, 233, 255, 0.2)
+    ),
+    repeating-linear-gradient(
+      220deg,
+      #000 0px,
+      #000 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      189deg,
+      #000 0px,
+      #000 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      148deg,
+      #000 0px,
+      #000 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, rgb(0,255,250), rgb(240,240,240));
+  z-index: 0;
+}
+
+/* AZ YILDIZ */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 25%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 55%, #fff 50%, transparent 51%);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+/* ÜSTTEN IŞIK */
+.light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center top,
+    rgba(255,255,255,0.18),
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* GÜL */
+.plant {
+  position: relative;
+  z-index: 3;
+  transform-origin: bottom center;
+  animation: sway 7s ease-in-out infinite;
+}
+
+.plant img {
+  width: 480px;
+  height: auto;
+  display: block;
+  filter:
+    drop-shadow(0 0 30px rgba(255,80,80,0.35))
+    brightness(1.1)
+    contrast(1.05);
+}
+
+/* KENAR KARARTMA */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0,0,0,0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* RÜZGAR */
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(1.3deg); }
+  60% { transform: rotate(-1.6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* MOBİL */
+@media (max-width: 600px) {
+  .plant img {
+    width: 340px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <!-- GECE ARKA PLAN -->
+  <div class="night"></div>
+
+  <!-- EFEKTLER -->
+  <div class="stars"></div>
+  <div class="light"></div>
+
+  <!-- GÜL -->
+  <div class="plant">
+    <img src="roses.png" alt="Üç Kırmızı Gül">
+  </div>
+
+  <div class="vignette"></div>
+</div>
+
+</body>
+</html>
